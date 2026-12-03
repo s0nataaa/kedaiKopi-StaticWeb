@@ -1,0 +1,143 @@
+.order-app { 
+    display: grid; 
+    grid-template-columns: 1fr; 
+    gap: 24px; 
+    padding: 0 20px;
+}
+
+.menu-list { display: grid; 
+    grid-template-columns: 1fr; 
+    gap: 16px;
+}
+
+@media (min-width: 577px) { 
+    .menu-list { 
+        grid-template-columns: repeat(2, 1fr); 
+    } 
+}
+
+@media (min-width: 1200px) {
+    .order-app { grid-template-columns: 63fr 37fr; }
+    .menu-list { grid-template-columns: repeat(3, 1fr); }
+    .order-side { position: sticky; top: 110px; align-self: start; }
+}
+
+.menu-card img.menu-card-img { 
+    width: 100%; 
+    object-fit: cover;
+}
+
+.menu-card:hover {
+    transform: translateY(-4px);
+}
+
+.menu-card.soldout {
+    opacity: 0.55;
+}
+
+.category-filter { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 8px; 
+    margin-bottom: 16px; 
+}
+
+.pill, .add-btn, .qty button {
+    font-family: var(--font-2);
+    border: 3px solid #A8823C;
+    background: #2E1A2E;
+    color: white;
+    cursor: pointer;
+}
+
+.pill { 
+    padding: 6px 16px; 
+    border-radius: 999px; 
+    transition: 0.25s ease;
+}
+
+.pill.active { 
+    background: #A8823C; 
+    color: #fff; 
+}
+
+.pill:hover {
+    background: #A8823C;
+    color: #fff;
+}
+
+.add-btn { 
+    margin-top: 12px; 
+    padding: 8px 16px; 
+}
+
+.add-btn:disabled { 
+    background: #bbb; 
+    border-color: #bbb; 
+    cursor: not-allowed; 
+}
+
+form .add-btn {
+    background: linear-gradient(to right, #A8823C 50%, #2E1A2E 50%);
+    background-size: 200% 100%;
+    background-position: right;
+    transition: background-position 0.35s linear, box-shadow 0.35s linear;
+}
+
+form .add-btn:hover {
+    background-position: left;
+    box-shadow: 0 0 0 2.5px rgb(46 26 46 / 65%), 0 8px 40px rgb(0 0 0 / 45%);
+}
+
+.panel { 
+    background: #fff; 
+    padding: 20px; 
+    margin-bottom: 16px; 
+    font-family: var(--font-2); 
+}
+
+.panel h2 { 
+    font-family: var(--font-1); 
+    font-size: 20px; 
+    margin: 0 0 12px; 
+}
+
+.panel label { 
+    display: block; 
+    margin-top: 10px; 
+    font-size: 14px; 
+}
+
+.panel input, .panel select, .panel textarea { 
+    width: 100%; 
+    padding: 6px 8px; 
+    border: 1px solid #ccc; 
+}
+
+.cart-item { 
+    display: flex; 
+    justify-content: space-between;
+    gap: 8px; 
+    margin-bottom: 10px; 
+}
+
+
+.qty { 
+    display: flex; 
+    align-items: center; 
+    gap: 6px; 
+}
+
+.qty button { 
+    padding: 0 8px; 
+}
+.total { 
+    font-weight: 600; 
+    margin: 12px 0 0; 
+}
+
+.error { 
+    color: #c0392b; 
+    font-size: 13px; 
+    margin: 4px 0 0; 
+}
