@@ -5,11 +5,23 @@ import Cart from "./components/Cart";
 import OrderForm from "./components/OrderForm";
 import OrderSummary from "./components/OrderSummary";
 
+const CART_STORAGE_KEY = "kkn_cart";
+
+function loadSavedCart() {
+    try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+}
+
 export default function App() {
     const [menu, setMenu] = useState([]);
     const [status, setStatus] = useState("loading");
     const [category, setCategory] = useState("Semua");
-    const [cart, setCart] = useState([]);
+    const [cart, setCart] = useState(loadSavedCart);
     const [order, setOrder] = useState(null);
 
     useEffect(() => {
@@ -20,6 +32,34 @@ export default function App() {
             setStatus("ok");
         })
         .catch(() => setStatus("error"));
+    }, []);
+
+    useEffect(() => {
+        try {
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        } catch {
+            // ignore storage quota errors
+        }
+        window.dispatchEvent(new CustomEvent("cart:updated", { detail: cart }));
+    }, [cart]);
+
+    useEffect(() => {
+        const handleDrawerSync = (e) => {
+            if (Array.isArray(e.detail)) {
+                setCart(e.detail);
+            }
+        };
+        const handleStorage = (e) => {
+            if (e.key === CART_STORAGE_KEY) {
+                setCart(loadSavedCart());
+            }
+        };
+        window.addEventListener("cart:sync-from-drawer", handleDrawerSync);
+        window.addEventListener("storage", handleStorage);
+        return () => {
+            window.removeEventListener("cart:sync-from-drawer", handleDrawerSync);
+            window.removeEventListener("storage", handleStorage);
+        };
     }, []);
 
     const categories = ["Semua", ...new Set(menu.map((m) => m.category))];
@@ -38,7 +78,22 @@ export default function App() {
         c.map((i) => (i.id === id ? { ...i, qty: i.qty + delta } : i)).filter((i) => i.qty > 0)
     );
 
-    const submitOrder = (customer) => setOrder({ customer, items: cart, total });
+    const generateOrderId = () => {
+        let num;
+        if (typeof window !== "undefined" && window.crypto?.getRandomValues) {
+            const buf = new Uint32Array(1);
+            window.crypto.getRandomValues(buf);
+            num = buf[0];
+        } else {
+            num = Math.floor(Math.random() * 0x100000000);
+        }
+        return "KKN-" + num.toString(16).toUpperCase().padStart(8, "0");
+    };
+
+    const submitOrder = (customer) => {
+        setOrder({ id: generateOrderId(), customer, items: cart, total });
+        setCart([]);
+    };
 
     const reset = () => {
         setOrder(null);
@@ -62,7 +117,7 @@ export default function App() {
             </div>
             </div>
 
-            <aside className="order-side">
+            <aside id="order-section" className="order-side">
             {order ? (
                 <OrderSummary order={order} onReset={reset} />
             ) : (
@@ -75,4 +130,4 @@ export default function App() {
         </div>
         </div>
     );
-    }
+}

@@ -5,7 +5,10 @@ export default function Cart({ items, total, onChangeQty }) {
         <section className="panel">
         <h2>Shopping Cart</h2>
         {items.length === 0 ? (
-            <p>Cart still empty...</p>
+            <div className="cart-empty-box">
+                <i className="bi bi-cup-hot" aria-hidden="true"></i>
+                <p>Your cart is still empty...</p>
+            </div>
         ) : (
             <>
             {items.map((i) => (

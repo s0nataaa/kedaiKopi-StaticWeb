@@ -16,10 +16,14 @@
     } 
 }
 
+@media (min-width: 992px) {
+    .order-app { grid-template-columns: 58fr 42fr; }
+    .order-side { position: sticky; top: 110px; align-self: start; }
+}
+
 @media (min-width: 1200px) {
     .order-app { grid-template-columns: 63fr 37fr; }
     .menu-list { grid-template-columns: repeat(3, 1fr); }
-    .order-side { position: sticky; top: 110px; align-self: start; }
 }
 
 .menu-card img.menu-card-img { 
@@ -71,6 +75,22 @@
     padding: 8px 16px; 
 }
 
+.menu-card .add-btn:not(:disabled) {
+    transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.menu-card .add-btn:not(:disabled):hover {
+    background: #A8823C;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgb(46 26 46 / 22%);
+}
+
+.menu-card .add-btn:not(:disabled):active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
 .add-btn:disabled { 
     background: #bbb; 
     border-color: #bbb; 
@@ -114,6 +134,35 @@ form .add-btn:hover {
     border: 1px solid #ccc; 
 }
 
+.panel select {
+    background: #2E1A2E;
+    color: #fff;
+    border: 3px solid #A8823C;
+    cursor: pointer;
+}
+
+.panel select option {
+    background: #2E1A2E;
+    color: #fff;
+}
+
+.phone-input-group {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.panel select.phone-code-select {
+    width: auto;
+    min-width: 112px;
+    flex-shrink: 0;
+}
+
+.phone-input-group input {
+    flex: 1;
+    min-width: 0;
+}
+
 .cart-item { 
     display: flex; 
     justify-content: space-between;
@@ -140,4 +189,143 @@ form .add-btn:hover {
     color: #c0392b; 
     font-size: 13px; 
     margin: 4px 0 0; 
+}
+
+.cart-empty-box {
+    background: #FFF8EF;
+    padding: 28px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+}
+
+.cart-empty-box i {
+    font-size: 36px;
+    color: #A8823C;
+    line-height: 1;
+}
+
+.cart-empty-box p {
+    margin: 0;
+    color: #2E1A2E;
+    font-family: var(--font-2);
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.order-summary {
+    border-top: 4px solid #A8823C;
+    color: #2E1A2E;
+}
+
+.order-summary-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #A8823C44;
+    margin-bottom: 14px;
+}
+
+.order-summary-header i {
+    font-size: 28px;
+    color: #A8823C;
+    flex-shrink: 0;
+}
+
+.order-summary-header h2 {
+    margin: 2px 0 0;
+    font-size: 20px;
+}
+
+.order-summary-id {
+    margin: 0;
+    font-size: 12px;
+    color: #6b5b6b;
+    letter-spacing: 0.5px;
+}
+
+.order-summary-id span {
+    font-family: monospace;
+    font-weight: 700;
+    color: #2E1A2E;
+}
+
+.order-summary-details {
+    background: #FFF8EF;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.order-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.order-summary-row span {
+    color: #6b5b6b;
+}
+
+.order-summary-row strong {
+    text-align: right;
+    color: #2E1A2E;
+}
+
+.order-summary-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 6px;
+    margin-top: 2px;
+    border-top: 1px solid #A8823C33;
+    font-size: 14px;
+}
+
+.order-summary-notes span {
+    color: #6b5b6b;
+}
+
+.order-summary-notes p {
+    margin: 0;
+    color: #2E1A2E;
+    font-weight: 600;
+    text-align: left;
+    word-break: break-word;
+}
+
+.order-summary-items {
+    border-bottom: 1px solid #A8823C44;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.order-summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #2E1A2E;
+    margin-bottom: 4px;
+}
+
+.order-summary-btn {
+    width: 100%;
+    background: linear-gradient(to right, #A8823C 50%, #2E1A2E 50%);
+    background-size: 200% 100%;
+    background-position: right;
+    transition: background-position 0.35s linear;
+}
+
+.order-summary-btn:hover {
+    background-position: left;
 }

@@ -35,14 +35,16 @@
                     <li><a href="menu.html">MENU</a></li>   
                     <li><a href="gallery.html">GALLERY</a></li>   
                     <li><a href="contact.html">CONTACT</a></li>   
-                    <li class="d-md-none"><a href="#">KERANJANG</a></li>
+                    <li class="d-md-none"><a href="#" data-cart-trigger>CART <i class="bi bi-cart3" aria-hidden="true"></i> <span class="cart-badge" data-cart-count hidden>0</span></a></li>
                 </ul>
             </nav>
 
             <nav class="nav-right d-none d-md-flex">
-                <div class="buy-basket">
-                    <p>KERANJANG</p>
-                </div>
+                <button type="button" class="buy-basket" data-cart-trigger aria-label="Open Cart">
+                    <span>CART</span>
+                    <i class="bi bi-cart3" aria-hidden="true"></i>
+                    <span class="cart-badge" data-cart-count hidden>0</span>
+                </button>
             </nav>
         </div>
     </header>
@@ -256,7 +258,7 @@
 <footer class="footer-wrapper text-white">
         <div class="footer">
             <div class="footer-top row g-4">
-                <div class="footer-about col-12 col-md-6 col-lg-4">
+                <div class="footer-about col-12 col-lg-4">
                     <div class="footer-about-brand">
                         <h2>Kedai Kopi Nusantara</h2>
                         <h3 class="mt-2">House Of Nusantara Coffee</h3>
@@ -276,7 +278,7 @@
                     </ul>
                 </div>
 
-                <div class="footer-visit col-6 col-md-3 col-lg-3">
+                <div class="footer-visit col-6 col-md-5 col-lg-3">
                     <div class="footer-visit-location">
                         <h2 class="footer-sub-title">FLAGSHIP STORE</h2>
                         <p class="footer-desc">Jl. Ir.Sukarno No.Lot 1, Cihuni, Kec. Pagedangan, Kabupaten Tangerang, Banten 15322</p>
@@ -288,7 +290,7 @@
                     </div>
                 </div>
                 
-                <div class="footer-news col-12 col-lg-3">
+                <div class="footer-news col-12 col-md-4 col-lg-3">
                     <div class="footer-news-email">
                         <h3>HARVEST NEWS</h3>
                         <p class="footer-desc">Never miss a drop! Get our latest news to your inbox</p>
@@ -319,7 +321,7 @@
         </div>
     </footer>
 
-<script src="script.js"></script>
+<script type="module" src="/script.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
