@@ -124,12 +124,18 @@ ul, ol {
 
 .brand-tagline {
     font-size: 11px;
-    color: #A8823C;
+    color: rgb(
+        calc(255 - 87 * var(--header-opacity, 0)),
+        calc(255 - 125 * var(--header-opacity, 0)),
+        calc(255 - 195 * var(--header-opacity, 0))
+    );
     font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: color 0.25s ease;
 }
 
 .nav-left {
     flex: 1; 
+    min-width: 0;
     display: flex;
     justify-content: flex-start;
 }
@@ -137,18 +143,84 @@ ul, ol {
 .nav-left a{
     display: flex;
     flex-direction: row;
+    align-items: center;
     text-decoration: none;
     gap: 10px;
+    min-width: 0;
 }
 
 .brand-text {
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 .logo-image {
     width: 48px;
     height: 48px;
+    flex-shrink: 0;
+}
+
+.nav-toggle {
+    background: transparent;
+    border: none;
+    padding: 4px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: rgb(
+        calc(255 - 209 * var(--header-opacity, 0)),
+        calc(255 - 229 * var(--header-opacity, 0)),
+        calc(255 - 209 * var(--header-opacity, 0))
+    );
+    transition: color 0.25s ease, transform 0.2s ease;
+}
+
+.nav-toggle:focus,
+.nav-toggle:focus-visible,
+.nav-mobile-cart:focus,
+.nav-mobile-cart:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+.nav-mobile-actions {
+    flex-shrink: 0;
+}
+
+.nav-mobile-cart {
+    position: relative;
+    background: transparent;
+    border: none;
+    padding: 4px 6px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 22px;
+    color: rgb(
+        calc(255 - 209 * var(--header-opacity, 0)),
+        calc(255 - 229 * var(--header-opacity, 0)),
+        calc(255 - 209 * var(--header-opacity, 0))
+    );
+    transition: color 0.25s ease, transform 0.2s ease;
+}
+
+.nav-mobile-cart .cart-badge {
+    position: absolute;
+    top: -3px;
+    right: -2px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    font-size: 10px;
+}
+
+.nav-mobile-cart .cart-badge[hidden] {
+    display: none;
 }
 
 .nav-right {
@@ -1478,13 +1550,23 @@ ul, ol {
 
 /*----Menu-----*/
 .menu-header-wrapper {
+    position: relative;
     width: 100%;
+    overflow: hidden;
 }
 
 .menu-header-img {
     width: 100%;
     height: 50vh;
     object-fit: cover;
+}
+
+.menu-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 45%);
+    z-index: 1;
+    pointer-events: none;
 }
 
 .menu-grid-wrapper {
@@ -1665,10 +1747,38 @@ ul, ol {
 
 /*--Mobile---*/
 @media (max-width: 767.98px) {
-    .header-inner { padding: 12px 16px; gap: 8px; }
-    .brand-name { font-size: 18px; }
-    .main-nav { flex: 0 0 100%; background: #FFF8EF; padding: 12px 0; }
-    .navlist a { color: #2E1A2E; }
+    .site-header.menu-open {
+        background: #FFF8EF;
+        border-bottom: 1px solid #A8823C;
+        box-shadow: 0 10px 24px rgb(46 26 46 / 12%);
+    }
+    .site-header.menu-open .brand-name,
+    .site-header.menu-open .nav-toggle {
+        color: #2E1A2E;
+    }
+    .site-header.menu-open .brand-tagline {
+        color: #A8823C;
+    }
+    .site-header.menu-open .nav-mobile-cart {
+        display: none;
+    }
+    .header-inner { padding: 12px 16px; gap: 0 8px; }
+    .brand-name { font-size: 16px; line-height: 1.2; }
+    .brand-tagline { font-size: 8.5px; letter-spacing: 0.4px; line-height: 1.2; }
+    .main-nav {
+        flex: 0 0 calc(100% + 32px);
+        width: calc(100% + 32px);
+        margin: 12px -16px -12px;
+        background: #FFF8EF;
+        padding: 0;
+    }
+    .main-nav .navlist {
+        width: 100%;
+        padding: 16px 20px 20px;
+        gap: 14px;
+        border-top: 1px solid rgb(168 130 60 / 35%);
+    }
+    .navlist a { color: #2E1A2E; font-size: 15px; text-underline-offset: 6px; }
     .hero-content p { font-size: 32px; }
     .intro-content-right p { font-size: 20px; }
     .advantages h1, .best-seller h1 { font-size: 30px; }
@@ -1734,9 +1844,21 @@ ul, ol {
         height: 180px; 
     }
 
-    .gallery-mosaic-item-logo {
-        grid-column: span 2 !important;
+    .gallery-mosaic > .gallery-mosaic-item-logo {
+        grid-column: 1 / -1 !important;
         height: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+    }
+
+    .gallery-mosaic > .gallery-mosaic-item-logo img {
+        width: auto;
+        height: auto;
+        max-width: 70%;
+        max-height: 110px;
+        object-fit: contain;
     }
 
     /*CONTACT*/
@@ -1772,8 +1894,21 @@ ul, ol {
     .footer-wrapper { padding: 2rem 1.25rem 1rem; }
     .marquee-line span { font-size: 24px; line-height: 44px; }
     .hero-content a { padding: 12px 34px; }
+    .quote-home-content { margin: 0 20px; }
     .quote-home-content .bi-quote { font-size: 48px; }
-    .quote-home-info { font-size: 14px; }
+    .quote-home-info { font-size: 14px; max-width: 100%; }
+    .quote-name {
+        display: inline-block;
+        max-width: 100%;
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+        border-bottom: 3px solid #A8823C;
+        overflow-wrap: break-word;
+    }
+    .quote-role {
+        text-decoration: none;
+        margin-bottom: 0;
+    }
     .intro-about-cta { padding: 12px 60px; }
 }
 

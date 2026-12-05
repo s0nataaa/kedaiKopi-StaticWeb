@@ -7,9 +7,16 @@ export default function MenuCard({ item, onAdd }) {
         e.target.src = logo;
     };
 
+    const imgSrc =
+        item.image?.startsWith("http://") ||
+        item.image?.startsWith("https://") ||
+        item.image?.startsWith("/")
+            ? item.image
+            : `/images/${item.image}`;
+
     return (
         <div className={item.available ? "menu-card" : "menu-card soldout"}>
-        <img className="menu-card-img" src={`/images/${item.image}`} alt={item.name} onError={fallback} />
+        <img className="menu-card-img" src={imgSrc} alt={item.name} loading="lazy" onError={fallback} />
         <div className="menu-card-info">
             <h2>{item.name}</h2>
             <p className="menu-card-desc">{item.description}</p>

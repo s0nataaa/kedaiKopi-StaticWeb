@@ -16,6 +16,25 @@ function updateHeaderOpacity() {
 window.addEventListener("scroll", updateHeaderOpacity);
 updateHeaderOpacity();
 
+const mobileNavEl = document.getElementById("home-nav");
+const mobileToggleIcon = document.querySelector(".nav-toggle i");
+
+if (header && mobileNavEl) {
+    mobileNavEl.addEventListener("show.bs.collapse", () => {
+        header.classList.add("menu-open");
+        if (mobileToggleIcon) {
+            mobileToggleIcon.classList.replace("bi-list", "bi-x-lg");
+        }
+    });
+
+    mobileNavEl.addEventListener("hidden.bs.collapse", () => {
+        header.classList.remove("menu-open");
+        if (mobileToggleIcon) {
+            mobileToggleIcon.classList.replace("bi-x-lg", "bi-list");
+        }
+    });
+}
+
 const CART_STORAGE_KEY = "kkn_cart";
 
 function getCart() {
